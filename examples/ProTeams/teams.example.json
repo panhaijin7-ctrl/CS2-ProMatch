@@ -1,0 +1,72 @@
+{
+  "teams": [
+    {
+      "id": "north",
+      "name": "Northline",
+      "shortName": "NL",
+      "competition": "Fictional demo",
+      "strength": 85,
+      "players": [
+        {
+          "name": "NL-River",
+          "role": "entry",
+          "strength": 88
+        },
+        {
+          "name": "NL-Pine",
+          "role": "rifle",
+          "strength": 86
+        },
+        {
+          "name": "NL-Moss",
+          "role": "awp",
+          "strength": 87
+        },
+        {
+          "name": "NL-Sage",
+          "role": "support",
+          "strength": 81
+        },
+        {
+          "name": "NL-Vale",
+          "role": "lurk",
+          "strength": 83
+        }
+      ]
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor Five",
+      "shortName": "HF",
+      "competition": "Fictional demo",
+      "strength": 80,
+      "players": [
+        {
+          "name": "HF-Opal",
+          "role": "entry",
+          "strength": 83
+        },
+        {
+          "name": "HF-Teal",
+          "role": "rifle",
+          "strength": 81
+        },
+        {
+          "name": "HF-Brook",
+          "role": "awp",
+          "strength": 82
+        },
+        {
+          "name": "HF-Rain",
+          "role": "support",
+          "strength": 76
+        },
+        {
+          "name": "HF-Ash",
+          "role": "lurk",
+          "strength": 78
+        }
+      ]
+    }
+  ]
+}

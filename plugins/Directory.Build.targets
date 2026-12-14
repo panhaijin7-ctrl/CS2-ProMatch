@@ -1,0 +1,12 @@
+<Project>
+  <Target Name="CheckLocalReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(CssRoot)/api/CounterStrikeSharp.API.dll')" Text="Set CssRoot to the absolute path of your addons/counterstrikesharp folder." />
+    <Error Condition="!Exists('$(RuntimePath)/mscorlib.dll')" Text="The embedded runtime is missing. Check CssRuntimeVersion." />
+    <Error Condition="'$(UseBotController)'=='true' and !Exists('$(CssRoot)/shared/BotControllerApi/BotControllerApi.dll')" Text="Missing shared/BotControllerApi/BotControllerApi.dll." />
+  </Target>
+  <ItemGroup Condition="'$(CssRoot)' != ''">
+    <Reference Include="$(RuntimePath)/System.*.dll;$(RuntimePath)/netstandard.dll;$(RuntimePath)/mscorlib.dll" Private="false" />
+    <Reference Include="$(CssRoot)/api/CounterStrikeSharp.API.dll;$(CssRoot)/api/Microsoft.Extensions.Logging.Abstractions.dll" Private="false" />
+    <Reference Include="$(CssRoot)/shared/BotControllerApi/BotControllerApi.dll" Condition="'$(UseBotController)'=='true'" Private="false" />
+  </ItemGroup>
+</Project>

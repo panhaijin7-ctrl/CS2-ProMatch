@@ -1,0 +1,163 @@
+/* Liquid Glass Design Tokens — calibrated to liquidglass.onemorethink.dev
+   Supports both Obsidian Dark (default) and Architectural Light modes. */
+
+:root,
+[data-theme="dark"] {
+  --c-blue: #3291ff;
+  --c-blue-deep: #0b5cff;
+  --c-green: #30d158;
+  --c-orange: #ff9f0a;
+  --c-red: #ff453a;
+  --c-yellow: #ffd60a;
+  --c-light-gray: #2c2d33;
+  --c-mid-gray: #8e8f98;
+  --c-dark-gray-2: #b4b6c2;
+  --c-dark-gray: #f4f5f8;
+
+  /* Semantic status */
+  --st-green: var(--c-green);
+  --st-yellow: var(--c-orange);
+  --st-red: var(--c-red);
+  --st-off: #5a5c66;
+
+  /* Text hierarchy */
+  --text-primary: #f4f5f8;
+  --text-secondary: #a7aab5;
+  --text-tertiary: #787a85;
+  --text-on-accent: #ffffff;
+
+  /* Architectural Canvas & Hairline Rails */
+  --bg-canvas: #08090c;
+  --bg-stage: #0e1015;
+  --rail-line: rgba(220, 230, 255, 0.075);
+  --rail-node: rgba(220, 230, 255, 0.24);
+  --grid-dot: rgba(255, 255, 255, 0.045);
+
+  /* Radii (Liquid Glass geometry: 28px cards, 999px pills) */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 32px;
+  --r-pill: 9999px;
+
+  /* Dual-layer optical shadows */
+  --sh-card: 0 16px 36px rgba(0, 0, 0, 0.42), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --sh-pop: 0 24px 56px rgba(0, 0, 0, 0.58), 0 8px 22px rgba(0, 0, 0, 0.36);
+  --sh-soft: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --sh-green: 0 0 0 1px rgba(48, 209, 88, 0.45), 0 10px 28px -6px rgba(48, 209, 88, 0.32);
+  --sh-blue: 0 0 0 1px rgba(50, 145, 255, 0.48), 0 12px 30px -6px rgba(50, 145, 255, 0.38);
+  --sh-inset-top: inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
+
+  /* Liquid Glass Optics (Dark) */
+  --glass-fill: rgba(28, 30, 38, 0.54);
+  --glass-fill-strong: rgba(36, 39, 49, 0.72);
+  --glass-pill-fill: rgba(255, 255, 255, 0.085);
+  --glass-pill-hover: rgba(255, 255, 255, 0.14);
+  --glass-pill-active: rgba(255, 255, 255, 0.18);
+  --glass-stroke: rgba(255, 255, 255, 0.16);
+  --glass-stroke-strong: rgba(255, 255, 255, 0.32);
+  --glass-outer-hairline: rgba(0, 0, 0, 0.55);
+  --glass-blur: 16px;
+  --glass-sat: 160%;
+  --glass-fallback: rgba(20, 22, 28, 0.95);
+
+  /* 1.22px diagonal bezel specular + warm bottom caustic */
+  --glass-inset:
+    inset 1px 1px 0.6px rgba(255, 255, 255, 0.34),
+    inset -1px -1px 0.6px rgba(255, 255, 255, 0.10),
+    inset 0 -4px 10px rgba(255, 226, 200, 0.055);
+  --sheen-color: rgba(255, 255, 255, 0.13);
+  --glare-top: rgba(255, 255, 255, 0.12);
+
+  /* Sub-surfaces & controls */
+  --surface-subtle: rgba(255, 255, 255, 0.045);
+  --surface-card: rgba(255, 255, 255, 0.055);
+  --surface-card-hover: rgba(255, 255, 255, 0.095);
+  --surface-input: rgba(12, 14, 18, 0.62);
+  --surface-well: rgba(255, 255, 255, 0.065);
+  --surface-code: rgba(0, 0, 0, 0.36);
+  --seg-pill-bg: linear-gradient(180deg, rgba(64, 68, 82, 0.92), rgba(44, 47, 58, 0.88));
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(50, 145, 255, 0.42);
+  --sidebar-bg: rgba(22, 24, 31, 0.56);
+  --sidebar-text: var(--text-primary);
+  --sidebar-muted: var(--text-secondary);
+  --sidebar-accent: var(--c-blue);
+  --workspace-bg: transparent;
+  --app-surface: transparent;
+  --panel-muted: rgba(255, 255, 255, 0.05);
+  --line-subtle: rgba(255, 255, 255, 0.09);
+
+  /* Spring physics */
+  --gap: 12px;
+  --pad: 16px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1.22, 0.36, 1);
+  --dur: 240ms;
+}
+
+[data-theme="light"] {
+  --c-blue: #2788f5;
+  --c-blue-deep: #0256b8;
+  --c-green: #24b44c;
+  --c-orange: #ec8600;
+  --c-red: #e5352b;
+  --c-yellow: #eab308;
+  --c-light-gray: #dcdde2;
+  --c-mid-gray: #6e6e77;
+  --c-dark-gray-2: #3c3d44;
+  --c-dark-gray: #0b0b0e;
+
+  --st-off: #a0a1ab;
+
+  --text-primary: #0b0b0e;
+  --text-secondary: #4c4d57;
+  --text-tertiary: #6e6f7a;
+  --text-on-accent: #ffffff;
+
+  --bg-canvas: #f6f7fa;
+  --bg-stage: #eceef3;
+  --rail-line: rgba(10, 20, 40, 0.075);
+  --rail-node: rgba(10, 20, 40, 0.22);
+  --grid-dot: rgba(10, 20, 40, 0.045);
+
+  --sh-card: 0 16.5px 36px rgba(12, 18, 32, 0.075), 0 4px 12px rgba(12, 18, 32, 0.045);
+  --sh-pop: 0 26px 56px rgba(12, 18, 32, 0.14), 0 8px 22px rgba(12, 18, 32, 0.07);
+  --sh-soft: 0 6px 16px rgba(12, 18, 32, 0.065);
+  --sh-green: 0 0 0 1px rgba(36, 180, 76, 0.38), 0 10px 24px -6px rgba(36, 180, 76, 0.24);
+  --sh-blue: 0 0 0 1px rgba(39, 136, 245, 0.38), 0 10px 26px -6px rgba(39, 136, 245, 0.26);
+  --sh-inset-top: inset 0 1px 0.5px rgba(255, 255, 255, 0.92);
+
+  --glass-fill: rgba(255, 255, 255, 0.68);
+  --glass-fill-strong: rgba(255, 255, 255, 0.84);
+  --glass-pill-fill: rgba(255, 255, 255, 0.62);
+  --glass-pill-hover: rgba(255, 255, 255, 0.85);
+  --glass-pill-active: rgba(255, 255, 255, 0.95);
+  --glass-stroke: rgba(255, 255, 255, 0.82);
+  --glass-stroke-strong: rgba(255, 255, 255, 0.96);
+  --glass-outer-hairline: rgba(10, 20, 40, 0.07);
+  --glass-blur: 14px;
+  --glass-sat: 165%;
+  --glass-fallback: rgba(250, 250, 252, 0.96);
+
+  --glass-inset:
+    inset 1px 1px 0.6px rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0.6px rgba(255, 255, 255, 0.48),
+    inset 0 -4px 10px rgba(255, 215, 180, 0.12);
+  --sheen-color: rgba(255, 255, 255, 0.65);
+  --glare-top: rgba(255, 255, 255, 0.55);
+
+  --surface-subtle: rgba(10, 20, 40, 0.035);
+  --surface-card: rgba(255, 255, 255, 0.58);
+  --surface-card-hover: rgba(255, 255, 255, 0.84);
+  --surface-input: rgba(255, 255, 255, 0.74);
+  --surface-well: rgba(10, 20, 40, 0.06);
+  --surface-code: rgba(10, 20, 40, 0.055);
+  --seg-pill-bg: #ffffff;
+  --border-subtle: rgba(10, 20, 40, 0.085);
+  --border-hover: rgba(39, 136, 245, 0.36);
+  --sidebar-bg: rgba(255, 255, 255, 0.62);
+  --panel-muted: rgba(255, 255, 255, 0.54);
+  --line-subtle: rgba(10, 20, 40, 0.085);
+}

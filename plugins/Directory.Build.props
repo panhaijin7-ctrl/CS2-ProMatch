@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Authors>panhaijin7-ctrl</Authors>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <Deterministic>true</Deterministic>
+    <CssRuntimeVersion Condition="'$(CssRuntimeVersion)' == ''">10.0.3</CssRuntimeVersion>
+    <RuntimePath>$(CssRoot)/dotnet/shared/Microsoft.NETCore.App/$(CssRuntimeVersion)</RuntimePath>
+    <NoWarn>$(NoWarn);1701;1702;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;MSB3277</NoWarn>
+  </PropertyGroup>
+</Project>

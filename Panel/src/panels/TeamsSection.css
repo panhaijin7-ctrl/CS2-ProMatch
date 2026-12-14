@@ -1,0 +1,28 @@
+.teams {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.teams__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c-blue) 88%, white 12%) 0%, var(--c-blue-deep) 100%);
+  color: var(--text-on-accent);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 0 18px;
+  box-shadow: var(--sh-blue), inset 0 1px 0.6px rgba(255, 255, 255, 0.5);
+  transition: transform 200ms var(--ease-spring), filter var(--dur) var(--ease);
+}
+.teams__copy:disabled {
+  opacity: 0.45;
+}
+.teams__copy:not(:disabled):active {
+  transform: scale(0.98);
+}

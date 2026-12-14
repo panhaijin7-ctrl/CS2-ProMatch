@@ -1,0 +1,28 @@
+.section {
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--sh-card), var(--glass-inset);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.section__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.section__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-tertiary);
+}
