@@ -1,39 +1,31 @@
 <div align="center">
-  <img src="assets/promatch.png" width="104" alt="CS2-ProMatch">
+  <img src="assets/promatch.png" width="96" alt="CS2-ProMatch">
   <h1>CS2-ProMatch</h1>
-  <p>在 CS2 本地整局比赛里，选一个位置上场，随时接管队伍指挥。</p>
-  <p>本版开发者 <a href="https://github.com/panhaijin7-ctrl">@panhaijin7-ctrl</a> · Windows x64 · <a href="LICENSE">AGPL-3.0</a></p>
+  <p><strong>选两支职业战队，顶替一名选手，亲自上场打 5v5。</strong></p>
+  <p>让本地千问当指挥，或者按下 <kbd>Enter</kbd>，让全队听你的。</p>
+  <p><a href="docs/BUILD.md">构建与安装</a> · <a href="examples/ProTeams">阵容示例</a> · <a href="https://github.com/panhaijin7-ctrl">@panhaijin7-ctrl</a></p>
 </div>
 
-**CS2-ProMatch** brings team roles, mid-round calls and match reports to local CS2 bot matches. This source distribution requires a compatible local bot environment. [Build notes](docs/BUILD.md) · [Credits](NOTICE.md)
+## 沙二，B 洞报了三个人。你还打 B 吗？
 
-## 先打一回合
+开局你叫了「分组默认，合 B」。包留在后场，放包的队友已经跟进 B 洞。中路两人正在接敌，A 大的队友一路没见人。
 
-在已配置好本地人机环境后，打开面板的「整局竞技」，选择双方队伍、地图和你要顶替的队员。回合中按 **Enter** 或小键盘回车打开战术菜单，再按一次确认。也可以输入 `!call auto`，让队伍恢复自动指挥。
+这时你按 **Enter**，改叫「双线夹 A」。队伍重新分工，优先让离包近、能脱身的后排回去取包，前面的队友分两路合 A。要是途中有人顺手捡了包，原先取包的人就转回进攻。
 
-例如在沙二，先选「分组默认，合 B」。如果开局满足安全存包条件，放包人会跟队控图。随后改叫 A，系统会根据队友的位置、分工和交火状态派一人取包。别人先捡到时，原取包人会重新跟队。
+**同一局交给 AI，你可以看到它为什么改主意。** 它会区分队友亲眼看到的人、听到的动静和前几回合的交手记录，再结合时间、人数和剩余道具，决定等队友、继续打还是转点。回合结束后，打开复盘就能沿着时间线看双方的分工和改令。
 
-| 想调什么 | 对应源码 |
-| --- | --- |
-| 桌面面板、阵容选择、局后报告 | [Panel](Panel) |
-| 局中改令、信息判断、协同与残局 | [MatchCalls](plugins/MatchCalls) |
-| 队伍、选手位置和个人能力 | [ProTeams](plugins/ProTeams) |
-| 预算、购买和队友支援 | [BotBuy](plugins/BotBuy) |
-| 本地人机的道具行为 | [NadeSystem](plugins/NadeSystem) |
-| 本地外观选择 | [PlayerKnifeCustomizer](plugins/PlayerKnifeCustomizer) |
+## 你想打谁的位置？
 
-面板支持沙二、荒漠迷城、炼狱小镇、核子危机、远古遗迹、阿努比斯和死城。地图可选并不代表每张图的所有战术都完成了实战验证。
+- **当突破手**，自己去抢首杀。换到自由人位，就把正面交给队友，自己找绕后的时机。每名选手都有单独的能力值和角色，影响主动性、反应和支援方式。
+- **当场上指挥**，开局定默认，打到一半照样能叫佯攻、双线夹击、转点或集合回防。主回车和小键盘回车都能打开菜单，输入 `!call auto` 交回指挥权。
+- **专心打自己的位置**，把指挥交给本地千问。面板可以切换 **7B、35B 或纯规则模式**。队伍会根据经济安排购买，根据队友到位情况协调道具和进点时机。
 
-## 构建和使用
+## 开一局
 
-这是面板和五个本地插件的**源码仓库**。需要自行准备匹配的 CS2、Metamod、CounterStrikeSharp 及上游人机运行环境。游戏文件、第三方运行库、真实选手数据、模型权重和个人设置均未打包。
+按[构建说明](docs/BUILD.md)配置本地人机环境，导入[战队阵容](examples/ProTeams)。打开面板里的「整局竞技」，选好地图、双方战队和你要顶替的选手。
 
-1. 按[构建说明](docs/BUILD.md)准备依赖并编译。脚本只生成构建产物，不会修改游戏目录。
-2. 先用[两支虚构战队](examples/ProTeams)验证阵容和位置选择。
-3. 仅在自己的本地人机环境测试。首次使用可选纯规则指挥，无需加载模型。
+**七张地图**　沙二 · 荒漠迷城 · 炼狱小镇 · 核子危机 · 远古遗迹 · 阿努比斯 · 死城
 
-## 验证范围
+[桌面面板](Panel) · [战术指挥](plugins/MatchCalls) · [选手与分工](plugins/ProTeams) · [经济](plugins/BotBuy) · [道具](plugins/NadeSystem) · [外观](plugins/PlayerKnifeCustomizer)
 
-本版在 Windows 上构建了面板和五个插件，检查了开发者页、返回导航及项目链接。已有的整局测试覆盖沙二存包、改点、接应和清场拆包。运行时依赖随游戏版本变化，详见[构建说明](docs/BUILD.md)。
-
-上游 · numakkiyu / ed0ard / XBribo / unicbm / Misaka17032 / Floretteee / RaycarlLei · [来源与许可](NOTICE.md)
+<sub>本版开发者 <a href="https://github.com/panhaijin7-ctrl">@panhaijin7-ctrl</a> · 上游 numakkiyu / ed0ard / XBribo / unicbm / Misaka17032 / Floretteee / RaycarlLei · <a href="NOTICE.md">来源</a> · <a href="LICENSE">AGPL-3.0</a></sub>
